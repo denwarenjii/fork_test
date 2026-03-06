@@ -2,10 +2,10 @@ from daemon import Daemon
 import time
 
 LOG_FILE = "/tmp/daemon_test.log"
-PID_FILE = "tmp/daemon.pid"
+PID_FILE = "/tmp/daemon.pid"
 
 class MyDaemon(Daemon):
-    def init(self, pidfile):
+    def __init__(self, pidfile):
         super().__init__(pidfile)
         self.log_file = open(LOG_FILE, "w+")
 
