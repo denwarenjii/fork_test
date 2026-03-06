@@ -11,6 +11,7 @@ class MyDaemon(Daemon):
 
     def run(self):
         self.log_file.write(f"Doing stuff at {time.time()}")
+        time.sleep(4)        
     
     def stop(self):
         close(self.log_file)
